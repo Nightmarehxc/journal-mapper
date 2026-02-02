@@ -1,0 +1,38 @@
+<div class="journal-mapper-container">
+  <div class="mapper-header">
+    <h2>{{localize "JOURNALMAPPER.Title"}}</h2>
+    <div class="mapper-controls">
+      <button id="scan-journals" type="button" title="{{localize 'JOURNALMAPPER.ScanJournals'}}">
+        <i class="fas fa-sync"></i> {{localize "JOURNALMAPPER.Scan"}}
+      </button>
+      <button id="refresh-graph" type="button" title="{{localize 'JOURNALMAPPER.RefreshGraph'}}">
+        <i class="fas fa-redo"></i> {{localize "JOURNALMAPPER.Refresh"}}
+      </button>
+      <button id="center-graph" type="button" title="{{localize 'JOURNALMAPPER.CenterGraph'}}">
+        <i class="fas fa-compress"></i> {{localize "JOURNALMAPPER.Center"}}
+      </button>
+    </div>
+  </div>
+
+  <div class="mapper-info">
+    <span><i class="fas fa-circle"></i> {{localize "JOURNALMAPPER.Nodes"}}: <strong>{{nodes}}</strong></span>
+    <span><i class="fas fa-arrow-right"></i> {{localize "JOURNALMAPPER.Connections"}}: <strong>{{edges}}</strong></span>
+  </div>
+
+  <div id="journal-network" class="network-container"></div>
+
+  <div class="mapper-legend">
+    <h3>{{localize "JOURNALMAPPER.Legend"}}</h3>
+    <ul>
+      <li><i class="fas fa-mouse-pointer"></i> {{localize "JOURNALMAPPER.LegendClick"}}</li>
+      <li><i class="fas fa-hand-pointer"></i> {{localize "JOURNALMAPPER.LegendDoubleClick"}}</li>
+      <li><i class="fas fa-link"></i> <strong>Shift + Click:</strong> Unir dos nodos manualmente</li>
+      <li><i class="fas fa-unlink"></i> <strong>Shift + Click (enlace naranja):</strong> Eliminar conexión manual</li>
+      <li><i class="fas fa-arrows-alt"></i> {{localize "JOURNALMAPPER.LegendDrag"}}</li>
+      <li><i class="fas fa-search-plus"></i> {{localize "JOURNALMAPPER.LegendZoom"}}</li>
+      <li><span style="color: #808080;">━━</span> {{localize "JOURNALMAPPER.LegendTextLink"}}</li>
+      <li><span style="color: #9b59b6;">━━</span> {{localize "JOURNALMAPPER.LegendMEJLink"}}</li>
+      <li><span style="color: #e2a644; font-style: dashed;">╌╌</span> {{localize "JOURNALMAPPER.LegendManualLink"}}</li>
+    </ul>
+  </div>
+</div>

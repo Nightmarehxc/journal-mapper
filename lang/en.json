@@ -1,0 +1,23 @@
+{
+  "JOURNALMAPPER.Title": "Journal Mapper",
+  "JOURNALMAPPER.OpenMapper": "Open Journal Mapper",
+  "JOURNALMAPPER.Scan": "Scan",
+  "JOURNALMAPPER.ScanJournals": "Scan all journals for connections",
+  "JOURNALMAPPER.Refresh": "Refresh",
+  "JOURNALMAPPER.RefreshGraph": "Refresh the graph display",
+  "JOURNALMAPPER.Center": "Center",
+  "JOURNALMAPPER.CenterGraph": "Center and fit the graph",
+  "JOURNALMAPPER.Nodes": "Journals",
+  "JOURNALMAPPER.Connections": "Connections",
+  "JOURNALMAPPER.Legend": "How to use",
+  "JOURNALMAPPER.LegendClick": "Click on a journal to open it",
+  "JOURNALMAPPER.LegendDoubleClick": "Double-click to focus on a journal",
+  "JOURNALMAPPER.LegendDrag": "Drag nodes to rearrange",
+  "JOURNALMAPPER.LegendZoom": "Use mouse wheel to zoom",
+  "JOURNALMAPPER.LegendTextLink": "Text links (@UUID)",
+  "JOURNALMAPPER.LegendMEJLink": "Monk's Enhanced Journal relationships",
+  "JOURNALMAPPER.LegendManualLink": "Manually created links",
+  "JOURNALMAPPER.ScanComplete": "Scan complete: {nodes} journals found with {edges} connections",
+  "JOURNALMAPPER.SettingAutoRefresh": "Auto-refresh on journal changes",
+  "JOURNALMAPPER.SettingAutoRefreshHint": "Automatically refresh the graph when journals are modified"
+}

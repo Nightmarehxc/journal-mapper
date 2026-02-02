@@ -1,0 +1,39 @@
+{
+  "id": "journal-mapper",
+  "title": "Journal Mapper",
+  "version": "1.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "flags": {
+    "canUpload": true
+  },
+  "description": "Generador visual de relaciones entre Diarios. Escanea tus notas de diario y crea un gráfico de nodos visual mostrando las conexiones entre ellas. Compatible con Monk's Enhanced Journal.",
+  "authors": [
+    {
+      "name": "Tu Nombre"
+    }
+  ],
+  "esmodules": [
+    "scripts/journal-mapper.js"
+  ],
+  "styles": [
+    "styles/journal-mapper.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    }
+  ],
+  "url": "https://github.com/yourusername/journal-mapper",
+  "manifest": "https://github.com/yourusername/journal-mapper/releases/latest/download/module.json",
+  "download": "https://github.com/yourusername/journal-mapper/releases/latest/download/module.zip"
+}

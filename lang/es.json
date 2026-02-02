@@ -1,0 +1,23 @@
+{
+  "JOURNALMAPPER.Title": "Mapeador de Diarios",
+  "JOURNALMAPPER.OpenMapper": "Abrir Mapeador de Diarios",
+  "JOURNALMAPPER.Scan": "Escanear",
+  "JOURNALMAPPER.ScanJournals": "Escanear todos los diarios en busca de conexiones",
+  "JOURNALMAPPER.Refresh": "Actualizar",
+  "JOURNALMAPPER.RefreshGraph": "Actualizar la visualización del gráfico",
+  "JOURNALMAPPER.Center": "Centrar",
+  "JOURNALMAPPER.CenterGraph": "Centrar y ajustar el gráfico",
+  "JOURNALMAPPER.Nodes": "Diarios",
+  "JOURNALMAPPER.Connections": "Conexiones",
+  "JOURNALMAPPER.Legend": "Cómo usar",
+  "JOURNALMAPPER.LegendClick": "Haz clic en un diario para abrirlo",
+  "JOURNALMAPPER.LegendDoubleClick": "Doble clic para enfocar un diario",
+  "JOURNALMAPPER.LegendDrag": "Arrastra los nodos para reorganizarlos",
+  "JOURNALMAPPER.LegendZoom": "Usa la rueda del ratón para hacer zoom",
+  "JOURNALMAPPER.LegendTextLink": "Enlaces en texto (@UUID)",
+  "JOURNALMAPPER.LegendMEJLink": "Relaciones de Monk's Enhanced Journal",
+  "JOURNALMAPPER.LegendManualLink": "Enlaces creados manualmente",
+  "JOURNALMAPPER.ScanComplete": "Escaneo completado: {nodes} diarios encontrados con {edges} conexiones",
+  "JOURNALMAPPER.SettingAutoRefresh": "Auto-actualizar al cambiar diarios",
+  "JOURNALMAPPER.SettingAutoRefreshHint": "Actualizar automáticamente el gráfico cuando se modifican los diarios"
+}
