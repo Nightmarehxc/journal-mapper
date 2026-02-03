@@ -36,20 +36,30 @@ window.JournalMapper = class JournalMapper extends Application {
 
     // Crear nodos para cada diario
     for (const journal of journals) {
-      nodes.set(journal.id, {
+      // Detectar tipo de MEJ si existe
+      const mejInfo = this.detectMEJType(journal);
+      
+      const nodeData = {
         id: journal.id,
-        label: journal.name,
-        title: journal.name,
+        label: mejInfo.label,  // Incluye el emoji si existe
+        title: mejInfo.tooltip,
         shape: 'box',
+        font: {
+          size: 14,
+          color: '#ffffff',
+          face: 'Arial'
+        },
         color: {
-          background: '#4a90e2',
-          border: '#2e5f8e',
+          background: mejInfo.color,
+          border: mejInfo.borderColor,
           highlight: {
-            background: '#6ba3e8',
-            border: '#2e5f8e'
+            background: mejInfo.highlightColor,
+            border: mejInfo.borderColor
           }
         }
-      });
+      };
+
+      nodes.set(journal.id, nodeData);
     }
 
     // Buscar enlaces en cada página de cada diario
@@ -270,10 +280,7 @@ window.JournalMapper = class JournalMapper extends Application {
             this.handleShiftClick(clickedNodeId);
           } else {
             // Click normal - abrir diario
-            const journal = game.journal.get(clickedNodeId);
-            if (journal) {
-              journal.sheet.render(true);
-            }
+            this.openJournal(clickedNodeId);
           }
         } else if (params.edges.length > 0 && params.event.srcEvent.shiftKey) {
           // Shift + click en un enlace - eliminarlo si es manual
@@ -291,6 +298,55 @@ window.JournalMapper = class JournalMapper extends Application {
         }
       });
     }
+  }
+
+  /**
+   * Abre un journal detectando si es de Monk's Enhanced Journal
+   */
+  async openJournal(journalId) {
+    const journal = game.journal.get(journalId);
+    if (!journal) return;
+
+    // Verificar si Monk's Enhanced Journal está activo
+    const mejActive = game.modules.get('monks-enhanced-journal')?.active;
+    
+    if (mejActive && journal.pages && journal.pages.size > 0) {
+      const firstPage = journal.pages.contents[0];
+      const mejType = firstPage.getFlag('monks-enhanced-journal', 'type');
+      
+      if (mejType) {
+        console.log(`Journal Mapper: Detectado journal MEJ tipo "${mejType}": ${journal.name}`);
+        
+        // CRÍTICO: Invalidar el cache del sheet antes de llamar fixType
+        firstPage._sheet = null;
+        journal._sheet = null;
+        
+        // MEJ requiere que se llame fixType en la page antes de renderizar
+        if (window.MonksEnhancedJournal?.fixType) {
+          console.log('Journal Mapper: Llamando fixType para configurar sheet MEJ');
+          window.MonksEnhancedJournal.fixType(firstPage);
+        }
+        
+        // Intentar abrir con el método de MEJ primero
+        if (window.MonksEnhancedJournal?.openJournalEntry) {
+          console.log('Journal Mapper: Intentando openJournalEntry()');
+          const opened = await window.MonksEnhancedJournal.openJournalEntry(journal);
+          if (opened) {
+            console.log('Journal Mapper: Abierto exitosamente con MEJ');
+            return;
+          }
+        }
+        
+        // Si openJournalEntry no funcionó, renderizar el sheet (ahora debería tener el tipo correcto)
+        console.log('Journal Mapper: Renderizando sheet con tipo MEJ');
+        firstPage.sheet.render(true);
+        return;
+      }
+    }
+    
+    // Si no es MEJ o MEJ no está activo, abrir normalmente
+    console.log(`Journal Mapper: Abriendo journal estándar: ${journal.name}`);
+    journal.sheet.render(true);
   }
 
   /**
@@ -397,6 +453,126 @@ window.JournalMapper = class JournalMapper extends Application {
   getNodeLabel(nodeId) {
     const node = this.nodes.find(n => n.id === nodeId);
     return node ? node.label : nodeId;
+  }
+
+  /**
+   * Detecta el tipo de Monk's Enhanced Journal y devuelve información de estilo
+   */
+  detectMEJType(journal) {
+    const mejActive = game.modules.get('monks-enhanced-journal')?.active;
+    
+    if (!mejActive || !journal.pages || journal.pages.size === 0) {
+      return {
+        label: journal.name,
+        tooltip: journal.name,
+        color: '#4a90e2',
+        borderColor: '#2e5f8e',
+        highlightColor: '#6ba3e8'
+      };
+    }
+
+    const firstPage = journal.pages.contents[0];
+    const mejType = firstPage.getFlag('monks-enhanced-journal', 'type');
+
+    if (!mejType) {
+      return {
+        label: journal.name,
+        tooltip: journal.name,
+        color: '#4a90e2',
+        borderColor: '#2e5f8e',
+        highlightColor: '#6ba3e8'
+      };
+    }
+
+    // Mapeo de tipos de MEJ a colores e iconos
+    const typeMap = {
+      'shop': {
+        color: '#e74c3c',
+        borderColor: '#c0392b',
+        highlightColor: '#ff6b6b',
+        emoji: '🏪',
+        label: 'Tienda'
+      },
+      'person': {
+        color: '#3498db',
+        borderColor: '#2980b9',
+        highlightColor: '#5dade2',
+        emoji: '👤',
+        label: 'Persona'
+      },
+      'place': {
+        color: '#9b59b6',
+        borderColor: '#8e44ad',
+        highlightColor: '#bb8fce',
+        emoji: '🏛️',
+        label: 'Lugar'
+      },
+      'organization': {
+        color: '#e67e22',
+        borderColor: '#d35400',
+        highlightColor: '#f39c12',
+        emoji: '🚩',
+        label: 'Organización'
+      },
+      'quest': {
+        color: '#f39c12',
+        borderColor: '#e67e22',
+        highlightColor: '#f1c40f',
+        emoji: '🗺️',
+        label: 'Misión'
+      },
+      'encounter': {
+        color: '#c0392b',
+        borderColor: '#a93226',
+        highlightColor: '#e74c3c',
+        emoji: '⚔️',
+        label: 'Encuentro'
+      },
+      'loot': {
+        color: '#f1c40f',
+        borderColor: '#f39c12',
+        highlightColor: '#f4d03f',
+        emoji: '💰',
+        label: 'Tesoro'
+      },
+      'poi': {
+        color: '#1abc9c',
+        borderColor: '#16a085',
+        highlightColor: '#48c9b0',
+        emoji: '📍',
+        label: 'Punto de Interés'
+      },
+      'event': {
+        color: '#34495e',
+        borderColor: '#2c3e50',
+        highlightColor: '#5d6d7e',
+        emoji: '📅',
+        label: 'Evento'
+      },
+      'journalentry': {
+        color: '#95a5a6',
+        borderColor: '#7f8c8d',
+        highlightColor: '#bdc3c7',
+        emoji: '📖',
+        label: 'Entrada'
+      }
+    };
+
+    const typeInfo = typeMap[mejType] || {
+      color: '#95a5a6',
+      borderColor: '#7f8c8d',
+      highlightColor: '#bdc3c7',
+      emoji: '📄',
+      label: mejType
+    };
+
+    return {
+      label: `${typeInfo.emoji} ${journal.name}`,
+      tooltip: `${journal.name}\n(MEJ: ${typeInfo.label})`,
+      color: typeInfo.color,
+      borderColor: typeInfo.borderColor,
+      highlightColor: typeInfo.highlightColor
+    };
   }
 
   async close(options = {}) {

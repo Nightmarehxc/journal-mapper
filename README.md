@@ -11,7 +11,10 @@ Perfecto para campañas de investigación o estilo "West Marches" con mucho lore
 ## ✨ Características
 
 - **Escaneo Automático**: Detecta todos los enlaces entre diarios automáticamente
-- **Compatible con Monk's Enhanced Journal**: Detecta y visualiza las relaciones creadas con MEJ
+- **Integración Completa con Monk's Enhanced Journal**:
+  - Detecta y visualiza las relaciones creadas con MEJ
+  - Iconos y colores específicos por tipo (Shop, Person, Place, etc.)
+  - Abre journals con el visor correcto de MEJ
 - **Visualización Interactiva**: Gráfico de nodos navegable y dinámico usando vis.js
 - **Enlaces Manuales**: Crea y elimina conexiones con Shift+Click
 - **Física de Red**: Los nodos se organizan automáticamente para mejor visualización
@@ -19,8 +22,9 @@ Perfecto para campañas de investigación o estilo "West Marches" con mucho lore
   - Líneas grises: Enlaces en texto (@UUID)
   - Líneas púrpuras: Relaciones de Monk's Enhanced Journal
   - Líneas naranjas punteadas: Enlaces creados manualmente
+- **Nodos con Iconos**: Cada tipo de journal MEJ tiene su propio icono y color distintivo
 - **Interacción Intuitiva**:
-  - Click en un nodo para abrir el diario
+  - Click en un nodo para abrir el diario (detecta automáticamente el visor correcto)
   - Doble click para enfocar
   - Arrastrar para reorganizar
   - Zoom con rueda del ratón
