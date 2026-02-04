@@ -113,7 +113,7 @@ Este módulo es de código abierto y está disponible bajo la licencia MIT.
 
 ## 👤 Autor
 
-Tu Nombre
+NightmareHxC
 
 ## 🙏 Agradecimientos
 
